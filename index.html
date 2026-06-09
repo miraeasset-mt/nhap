@@ -1,0 +1,1831 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Tính Lãi Suất Vay – Có TOPUP</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+
+:root{
+
+  --primary:#ff8a00;
+  --primary-dark:#d96f00;
+
+  --bg:#f1f5f9;
+
+  --text:#0f172a;
+
+  --radius:18px;
+
+}
+
+*{
+
+  box-sizing:border-box;
+
+}
+
+html,
+body{
+
+  margin:0;
+  padding:0;
+
+  font-family:'Be Vietnam Pro',sans-serif;
+
+  background:var(--bg);
+
+  color:var(--text);
+
+}
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.main-header{
+
+  width:100%;
+  height:78px;
+
+  background:
+  linear-gradient(
+  90deg,
+  #041933,
+  #07264b,
+  #0a2f5f
+  );
+
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+
+  position:sticky;
+  top:0;
+
+  z-index:9999;
+
+  box-shadow:
+  0 3px 12px rgba(0,0,0,.18);
+
+}
+
+.logo-area{
+
+  width:250px;
+  height:100%;
+
+  display:flex;
+  align-items:center;
+
+  padding-left:22px;
+
+}
+
+.logo-area img{
+
+  width:180px;
+
+}
+
+/* MENU */
+
+.main-menu{
+
+  flex:1;
+  height:100%;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+}
+
+.main-menu a{
+
+  height:100%;
+
+  padding:0 35px;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  text-decoration:none;
+
+  color:white;
+
+  font-size:16px;
+  font-weight:700;
+
+  transition:.25s;
+
+}
+
+.main-menu a:hover{
+
+  background:#0b4078;
+
+}
+
+.menu-tab.active{
+
+  background:#ff8a00;
+
+}
+
+/* HOTLINE */
+
+.header-hotline{
+
+  width:260px;
+  height:100%;
+
+  background:#ff8a00;
+
+  color:white;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  gap:12px;
+
+  font-weight:700;
+
+}
+
+.header-hotline i{
+
+  font-size:28px;
+
+}
+
+.header-hotline small{
+
+  display:block;
+
+  font-size:12px;
+
+}
+
+/* FLOAT HOME */
+
+.floating-home{
+
+  position:fixed;
+
+  left:22px;
+  top:105px;
+
+  width:62px;
+  height:62px;
+
+  background:white;
+
+  border-radius:16px;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  box-shadow:
+  0 4px 14px rgba(0,0,0,.18);
+
+  z-index:999;
+
+}
+
+.floating-home i{
+
+  font-size:28px;
+
+  color:#0b3565;
+
+}
+
+/* TITLE */
+
+.title-wrap{
+
+  text-align:center;
+
+  margin-bottom:28px;
+
+  position:relative;
+
+}
+
+.title-wrap h1{
+
+  font-size:42px;
+
+  font-weight:800;
+
+  color:#082b58;
+
+  margin:0;
+
+}
+
+.title-wrap::after{
+
+  content:'';
+
+  width:120px;
+  height:4px;
+
+  background:#ff8a00;
+
+  position:absolute;
+
+  left:50%;
+  bottom:-12px;
+
+  transform:translateX(-50%);
+
+  border-radius:10px;
+
+}
+
+/* CONTAINER */
+
+.container{
+
+  max-width:1100px;
+
+  margin:25px auto;
+
+  padding:25px;
+
+  background:white;
+
+  border-radius:18px;
+
+  box-shadow:
+  0 3px 12px rgba(0,0,0,.08);
+
+}
+
+.panel{
+
+  display:none;
+
+}
+
+.panel.active{
+
+  display:block;
+
+}
+
+/* GRID */
+
+.grid{
+
+  display:grid;
+
+  grid-template-columns:
+  repeat(2,1fr);
+
+  gap:18px;
+
+}
+
+.grid-3{
+
+  display:grid;
+
+  grid-template-columns:
+  repeat(3,1fr);
+
+  gap:18px;
+
+}
+
+/* FORM */
+
+label{
+
+  display:block;
+
+  font-size:14px;
+
+  font-weight:700;
+
+  margin-bottom:8px;
+
+}
+
+input,
+select{
+
+  width:100%;
+
+  height:48px;
+
+  border:1px solid #cbd5e1;
+
+  border-radius:12px;
+
+  padding:0 14px;
+
+  font-size:15px;
+
+  outline:none;
+
+}
+
+input:focus,
+select:focus{
+
+  border-color:#ff8a00;
+
+  box-shadow:
+  0 0 0 3px rgba(255,138,0,.12);
+
+}
+
+/* BUTTON */
+
+.actions{
+
+  margin-top:22px;
+
+  display:flex;
+  flex-wrap:wrap;
+
+  gap:12px;
+
+}
+
+button{
+
+  height:48px;
+
+  padding:0 22px;
+
+  border:none;
+
+  border-radius:12px;
+
+  background:
+  linear-gradient(
+  135deg,
+  #082b58,
+  #0d4f9b
+  );
+
+  color:white;
+
+  font-size:15px;
+  font-weight:700;
+
+  cursor:pointer;
+
+  transition:.25s;
+
+}
+
+button:hover{
+
+  transform:translateY(-2px);
+
+}
+
+button.secondary{
+
+  background:
+  linear-gradient(
+  135deg,
+  #ff8a00,
+  #ffb347
+  );
+
+}
+
+button.ghost{
+
+  background:#64748b;
+
+}
+
+/* SUMMARY */
+
+.pill{
+
+  display:inline-block;
+
+  padding:10px 16px;
+
+  border-radius:999px;
+
+  background:#eff6ff;
+
+  color:#082b58;
+
+  font-size:14px;
+
+  font-weight:700;
+
+  margin:5px;
+
+}
+
+/* TABLE */
+
+table{
+
+  width:100%;
+
+  border-collapse:collapse;
+
+  margin-top:22px;
+
+}
+
+table th{
+
+  background:#f3d2ad;
+
+  color:#0f172a;
+
+  padding:14px;
+
+  border:1px solid #d1d5db;
+
+  font-size:14px;
+
+}
+
+table td{
+
+  padding:12px;
+
+  border:1px solid #d1d5db;
+
+  text-align:center;
+
+  font-size:14px;
+
+}
+
+/* RESULT */
+
+#result,
+#topupResult{
+
+  overflow:auto;
+
+}
+
+/* FOOTER */
+
+footer{
+
+  text-align:center;
+
+  padding:20px;
+
+  color:white;
+
+  background:#082b58;
+
+  margin-top:30px;
+
+  font-weight:600;
+
+}
+
+/* ZALO */
+
+.zalo-icon{
+
+  position:fixed;
+
+  right:20px;
+  bottom:20px;
+
+  width:65px;
+  height:65px;
+
+  border-radius:50%;
+
+  overflow:hidden;
+
+  z-index:9999;
+
+  box-shadow:
+  0 4px 14px rgba(0,0,0,.22);
+
+}
+
+.zalo-icon img{
+
+  width:100%;
+  height:100%;
+
+}
+
+/* MOBILE */
+
+@media(max-width:900px){
+
+  .grid,
+  .grid-3{
+
+    grid-template-columns:1fr;
+
+  }
+
+}
+
+@media(max-width:768px){
+
+  .header-hotline{
+
+    display:none;
+
+  }
+
+  .title-wrap h1{
+
+    font-size:24px;
+
+  }
+
+  .main-menu{
+
+    overflow:auto;
+
+  }
+
+  .main-menu a{
+
+    min-width:220px;
+
+  }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- =========================================================
+     HEADER
+========================================================= -->
+
+<header class="main-header">
+
+  <div class="logo-area">
+
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Mirae_Asset_logo.svg/2560px-Mirae_Asset_logo.svg.png">
+
+  </div>
+
+  <nav class="main-menu">
+
+    <a href="javascript:void(0)"
+       class="menu-tab active"
+       data-tab="panel-normal">
+
+       TÍNH LÃI SUẤT PL
+
+    </a>
+
+    <a href="javascript:void(0)"
+       class="menu-tab"
+       data-tab="panel-topup">
+
+       TÍNH LÃI TOPUP
+
+    </a>
+
+  </nav>
+
+  <div class="header-hotline">
+
+    <i class="fa-solid fa-phone-volume"></i>
+
+    <div>
+
+      <div>Zalo: 0964 307 247</div>
+
+      <small>Hỗ trợ nhanh chóng & uy tín</small>
+
+    </div>
+
+  </div>
+
+</header>
+
+<!-- FLOAT HOME -->
+
+<div class="floating-home">
+
+  <i class="fa-solid fa-house"></i>
+
+</div>
+
+<!-- =========================================================
+     PANEL NORMAL
+========================================================= -->
+
+<div class="container panel active" id="panel-normal">
+
+  <div class="title-wrap">
+
+    <h1>TÍNH LÃI SUẤT PL</h1>
+
+  </div>
+
+  <div class="grid">
+
+    <div>
+
+      <label>Ngày Giải Ngân</label>
+
+      <input type="date" id="disbursalDate">
+
+    </div>
+
+    <div>
+
+      <label>Ngày Kỳ Đóng Đầu Tiên</label>
+
+      <input type="date" id="firstEmiDate">
+
+    </div>
+
+    <div>
+
+      <label>Số Tiền Vay (VND)</label>
+
+      <input type="text"
+             id="loanAmount"
+             placeholder="VD: 20.000.000">
+
+    </div>
+
+    <div>
+
+      <label>% Bảo Hiểm Khoản Vay</label>
+
+      <input type="number"
+             id="insurancePercent"
+             value="7.7">
+
+    </div>
+
+    <div>
+
+      <label>Lãi Suất (%/năm)</label>
+
+      <input type="number"
+             id="interestRate"
+             value="52">
+
+    </div>
+
+    <div>
+
+      <label>Số Kỳ Vay</label>
+
+      <input type="number"
+             id="months"
+             value="24">
+
+    </div>
+
+  </div>
+
+  <div class="actions">
+
+    <button id="btnCalc">
+
+      <i class="fa-solid fa-calculator"></i>
+
+      Tính Lãi Suất
+
+    </button>
+
+    <button class="secondary"
+            id="btnExcel">
+
+      <i class="fa-solid fa-file-excel"></i>
+
+      Xuất Excel
+
+    </button>
+
+    <button class="ghost"
+            id="btnPDF">
+
+      <i class="fa-solid fa-file-pdf"></i>
+
+      Xuất PDF
+
+    </button>
+
+    <button class="ghost"
+            id="btnReset">
+
+      <i class="fa-solid fa-rotate-right"></i>
+
+      Nhập Lại
+
+    </button>
+
+  </div>
+
+  <div id="summary"></div>
+
+</div>
+
+<div class="container">
+
+  <div id="result"></div>
+
+</div>
+
+<!-- =========================================================
+     PANEL TOPUP
+========================================================= -->
+
+<div class="container panel"
+     id="panel-topup">
+
+  <div class="title-wrap">
+
+    <h1>TÍNH LÃI TOPUP</h1>
+
+  </div>
+
+  <div class="grid-3">
+
+    <div>
+
+      <label>EMI Khoản Vay Hiện Tại</label>
+
+      <input type="text"
+             id="topupCurrentEmi">
+            
+    </div>
+
+    <div>
+
+      <label>Lãi Suất TOPUP</label>
+
+      <input type="number"
+             id="topupInterestRate"
+             value="48">
+
+    </div>
+
+    <div>
+
+      <label>Số Kỳ Ân Hạn</label>
+
+      <input type="number"
+             id="topupGracePeriod"
+             value="14">
+
+    </div>
+
+    <div>
+
+      <label>Số Tiền Vay TOPUP</label>
+
+      <input type="text"
+             id="topupLoan">
+    
+    </div>
+
+    <div>
+
+      <label>Bảo Hiểm</label>
+
+      <select id="topupInsuranceYesNo">
+
+        <option value="YES">YES</option>
+
+        <option value="NO">NO</option>
+
+      </select>
+
+    </div>
+
+    <div>
+
+      <label>% Bảo Hiểm</label>
+
+      <input type="number"
+             id="topupInsuranceRate"
+             value="7.7">
+
+    </div>
+
+  </div>
+
+  <div class="actions">
+
+    <button id="btnCalcTopup">
+
+      <i class="fa-solid fa-money-bill"></i>
+
+      Tính TOPUP
+
+    </button>
+
+    <button class="ghost"
+            id="btnResetTopup">
+
+      <i class="fa-solid fa-rotate-right"></i>
+
+      Nhập Lại
+
+    </button>
+
+  </div>
+
+  <div id="topupSummary"></div>
+
+</div>
+
+<div class="container">
+
+  <div id="topupResult"></div>
+
+</div>
+
+<footer>
+
+  © Copyright 2026 - Thiết Kế Bởi Mr.Thiên
+
+</footer>
+
+<!-- ZALO -->
+
+<a href="https://zalo.me/0964307247"
+   target="_blank"
+   class="zalo-icon">
+
+<img src="https://upload.wikimedia.org/wikipedia/commons/9/91/Icon_of_Zalo.svg">
+
+</a>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+<script>
+
+/* =========================================================
+   FORMAT
+========================================================= */
+
+function viNumber(n){
+
+  return Number(n||0).toLocaleString('vi-VN');
+
+}
+
+function parseNumber(str){
+
+  return Number(
+    String(str).replace(/[^\d]/g,'')
+  ) || 0;
+
+}
+
+function addMonthsKeepDay(date,months){
+
+  const d=new Date(date);
+
+  const day=d.getDate();
+
+  d.setDate(1);
+
+  d.setMonth(d.getMonth()+months);
+
+  d.setDate(
+    Math.min(
+      day,
+      new Date(
+        d.getFullYear(),
+        d.getMonth()+1,
+        0
+      ).getDate()
+    )
+  );
+
+  return d;
+
+}
+
+function roundByPolicy(value){
+
+  return Math.round(value/1000)*1000;
+
+}
+
+function daysBetween(d1,d2){
+
+  return Math.round(
+    (d2-d1)/(1000*60*60*24)
+  );
+
+}
+
+function pmt(rate,nper,pv){
+
+  if(rate===0){
+
+    return pv/nper;
+
+  }
+
+  return (
+    rate*pv
+  ) / (
+    1-Math.pow(
+      1+rate,
+      -nper
+    )
+  );
+
+}
+
+/* =========================================================
+   TAB
+========================================================= */
+
+document
+.querySelectorAll('.menu-tab')
+.forEach(btn=>{
+
+  btn.addEventListener('click',()=>{
+
+    document
+    .querySelectorAll('.menu-tab')
+    .forEach(x=>{
+
+      x.classList.remove('active');
+
+    });
+
+    document
+    .querySelectorAll('.panel')
+    .forEach(x=>{
+
+      x.classList.remove('active');
+
+    });
+
+    btn.classList.add('active');
+
+    document
+    .getElementById(btn.dataset.tab)
+    .classList.add('active');
+
+  });
+
+});
+
+/* =========================================================
+   CALCULATE LOAN
+========================================================= */
+
+function calculateLoan(){
+
+  const disbursalDate =
+  new Date(
+    document
+    .getElementById('disbursalDate')
+    .value
+  );
+
+  const firstEmiDate =
+  new Date(
+    document
+    .getElementById('firstEmiDate')
+    .value
+  );
+
+  const loanAmount =
+  parseNumber(
+    document
+    .getElementById('loanAmount')
+    .value
+  );
+
+  const insurancePercent =
+  Number(
+    document
+    .getElementById('insurancePercent')
+    .value
+  );
+
+  const interestRate =
+  Number(
+    document
+    .getElementById('interestRate')
+    .value
+  );
+
+  const months =
+  Number(
+    document
+    .getElementById('months')
+    .value
+  );
+
+  if(!loanAmount){
+
+    alert("Vui lòng nhập số tiền vay");
+
+    return;
+
+  }
+
+  const totalLoan =
+  loanAmount *
+  (
+    1+insurancePercent/100
+  );
+
+  function calculateExcelEMI(
+    totalLoan,
+    annualRate,
+    tenure,
+    disbursalDate,
+    firstEmiDate
+){
+
+    const rateDaily = annualRate / 365 / 100;
+
+    let factor = 1;
+    let factorSum = 0;
+
+    let prevDate = new Date(
+        firstEmiDate.getFullYear(),
+        firstEmiDate.getMonth()-1,
+        firstEmiDate.getDate()
+    );
+
+    for(let i=1;i<=tenure;i++){
+
+        let dueDate;
+
+        if(i===1){
+
+            dueDate = new Date(firstEmiDate);
+
+        }else{
+
+            dueDate = addMonthsKeepDay(
+                firstEmiDate,
+                i-1
+            );
+
+        }
+
+        const days =
+        Math.round(
+            (dueDate - prevDate)
+            /
+            86400000
+        );
+
+        const j =
+        1 + (rateDaily * days);
+
+        factor =
+        factor / j;
+
+        factorSum += factor;
+
+        prevDate = dueDate;
+    }
+
+    return Math.ceil(
+        totalLoan / factorSum
+    );
+}
+const EMI = calculateExcelEMI(
+  totalLoan,
+  interestRate,
+  months,
+  disbursalDate,
+  firstEmiDate
+);
+  document
+  .getElementById('summary')
+  .innerHTML=`
+
+  <div class="pill">
+    Tổng vay + BH:
+    ${viNumber(Math.round(totalLoan))}
+  </div>
+
+  <div class="pill">
+    EMI( Chưa cọng 12.000 phí thu hộ):
+    ${viNumber(Math.round(EMI+0))}
+  </div>
+
+  <div class="pill">
+    Số kỳ:
+    ${months}
+  </div>
+
+  `;
+
+  let balance=totalLoan;
+
+  let html=`
+
+  <table>
+
+  <thead>
+
+  <tr>
+
+    <th>Kỳ</th>
+
+    <th>Ngày</th>
+
+    <th>Gốc</th>
+
+    <th>Lãi</th>
+
+    <th>Thanh Toán</th>
+
+    <th>Dư Nợ</th>
+
+  </tr>
+
+  </thead>
+
+  <tbody>
+
+  `;
+
+  let prevDate=disbursalDate;
+
+  for(let k=1;k<=months;k++){
+
+    let dueDate;
+
+    if(k===1){
+
+      dueDate=firstEmiDate;
+
+    }else{
+
+      dueDate=
+      addMonthsKeepDay(
+        firstEmiDate,
+        k-1
+      );
+
+    }
+
+    let days=
+    daysBetween(
+      prevDate,
+      dueDate
+    );
+
+    const interest=
+    roundByPolicy(
+
+      balance*
+      interestRate*
+      days/
+      360/
+      100
+
+    );
+
+    const principal=
+    (k<months)
+
+    ?
+
+    roundByPolicy(
+      EMI-interest
+    )
+
+    :
+
+    balance;
+
+    balance=
+    Math.max(
+      0,
+      balance-principal
+    );
+
+    const fee=12000;
+
+    const totalPay=
+    principal+
+    interest+
+    fee;
+
+    html+=`
+
+    <tr>
+
+      <td>${k}</td>
+
+      <td>
+      ${dueDate.toLocaleDateString('vi-VN')}
+      </td>
+
+      <td>
+      ${viNumber(principal)}
+      </td>
+
+      <td>
+      ${viNumber(interest)}
+      </td>
+
+      <td>
+      ${viNumber(totalPay)}
+      </td>
+
+      <td>
+      ${viNumber(balance)}
+      </td>
+
+    </tr>
+
+    `;
+
+    prevDate=dueDate;
+
+  }
+
+  html+='</tbody></table>';
+
+  document
+  .getElementById('result')
+  .innerHTML=html;
+
+}
+
+/* =========================================================
+   EXPORT EXCEL
+========================================================= */
+
+function exportExcel(){
+
+  const table=
+  document.querySelector(
+    '#result table'
+  );
+
+  if(!table){
+
+    alert('Không có dữ liệu');
+
+    return;
+
+  }
+
+  const wb=
+  XLSX.utils.table_to_book(
+    table,
+    {
+      sheet:"LichTra"
+    }
+  );
+
+  XLSX.writeFile(
+    wb,
+    'Lich_Tra.xlsx'
+  );
+
+}
+
+/* =========================================================
+   EXPORT PDF
+========================================================= */
+
+function exportPDF(){
+
+  const element=
+  document.getElementById('result');
+
+  html2pdf()
+
+  .set({
+
+    margin:0.4,
+
+    filename:'Lich_Tra.pdf',
+
+    image:{
+      type:'jpeg',
+      quality:0.98
+    },
+
+    html2canvas:{
+      scale:2
+    },
+
+    jsPDF:{
+      unit:'in',
+      format:'a4',
+      orientation:'portrait'
+    }
+
+  })
+
+  .from(element)
+
+  .save();
+
+}
+
+/* =========================================================
+   RESET
+========================================================= */
+
+function resetForm(){
+
+  location.reload();
+
+}
+
+/* =========================================================
+   TOPUP
+========================================================= */
+
+function calculateTopup(){
+
+  const currentEmi=
+  parseNumber(
+    document
+    .getElementById('topupCurrentEmi')
+    .value
+  );
+
+  const annualRatePct=
+  Number(
+    document
+    .getElementById('topupInterestRate')
+    .value
+  );
+
+  const annualRate=
+  annualRatePct/100;
+
+  const gracePeriod=
+  Number(
+    document
+    .getElementById('topupGracePeriod')
+    .value
+  );
+
+  const loan=
+  parseNumber(
+    document
+    .getElementById('topupLoan')
+    .value
+  );
+
+  const insuranceOpt=
+  document
+  .getElementById('topupInsuranceYesNo')
+  .value;
+
+  const insuranceRatePct=
+  Number(
+    document
+    .getElementById('topupInsuranceRate')
+    .value
+  );
+
+  const fee=12000;
+
+  const insurance=
+
+  insuranceOpt==='YES'
+
+  ?
+
+  loan*
+  insuranceRatePct/
+  100
+
+  :
+
+  0;
+
+  const totalLoan=
+  loan+insurance;
+
+  const graceEmi31=
+
+  totalLoan*
+  annualRate/
+  365*
+  31
+
+  +
+
+  fee;
+
+  const maxEmi=
+  currentEmi+
+  graceEmi31;
+
+  const terms=[
+    6,
+    12,
+    18,
+    24,
+    30,
+    36
+  ];
+
+  let table=`
+
+  <table>
+
+  <thead>
+
+  <tr>
+
+    <th>Kỳ hạn vay</th>
+
+    <th>EMI ân hạn</th>
+
+    <th>EMI sau ân hạn</th>
+
+    <th>Số tháng</th>
+
+    <th>Trạng thái</th>
+
+    <th>Tổng gốc lãi</th>
+
+  </tr>
+
+  </thead>
+
+  <tbody>
+
+  `;
+
+  terms.forEach(term=>{
+
+    const repayMonths=
+    term-gracePeriod;
+
+    const emiAfterGrace=
+    pmt(
+      annualRate/12,
+      repayMonths,
+      totalLoan
+    );
+
+    const payAfterGrace=
+    emiAfterGrace+
+    fee;
+
+    const isOk=
+    emiAfterGrace<=maxEmi;
+
+    table+=`
+
+    <tr>
+
+      <td>${term}</td>
+
+      <td>
+      ${viNumber(Math.round(graceEmi31))}
+      </td>
+
+      <td>
+
+      ${
+        isOk
+        ?
+        viNumber(Math.round(payAfterGrace))
+        :
+        'N/A'
+      }
+
+      </td>
+
+      <td>${repayMonths}</td>
+
+      <td>
+
+      ${
+        isOk
+        ?
+        'OK'
+        :
+        'N/A'
+      }
+
+      </td>
+
+      <td>
+
+      ${
+        isOk
+        ?
+        viNumber(
+          Math.round(
+            payAfterGrace*
+            repayMonths
+          )
+        )
+        :
+        'N/A'
+      }
+
+      </td>
+
+    </tr>
+
+    `;
+
+  });
+
+  table+='</tbody></table>';
+
+  document
+  .getElementById('topupResult')
+  .innerHTML=table;
+
+  document
+  .getElementById('topupSummary')
+  .innerHTML=`
+
+  <div class="pill">
+    LOAN:
+    ${viNumber(loan)}
+  </div>
+
+  <div class="pill">
+    INS:
+    ${viNumber(Math.round(insurance))}
+  </div>
+
+  <div class="pill">
+    Tổng tiền vay:
+    ${viNumber(Math.round(totalLoan))}
+  </div>
+
+  <div class="pill">
+    Max EMI:
+    ${viNumber(Math.round(maxEmi))}
+  </div>
+
+  `;
+
+}
+
+/* =========================================================
+   RESET TOPUP
+========================================================= */
+
+function resetTopup(){
+
+  document
+  .getElementById('topupCurrentEmi')
+  .value='';
+
+  document
+  .getElementById('topupLoan')
+  .value='';
+
+  document
+  .getElementById('topupResult')
+  .innerHTML='';
+
+  document
+  .getElementById('topupSummary')
+  .innerHTML='';
+
+}
+
+/* =========================================================
+   FORMAT INPUT
+========================================================= */
+
+[
+'loanAmount',
+'topupCurrentEmi',
+'topupLoan'
+
+]
+
+.forEach(id=>{
+
+  document
+  .getElementById(id)
+
+  .addEventListener(
+    'input',
+    function(e){
+
+      let value=
+      e.target.value
+      .replace(/\D/g,'');
+
+      if(value){
+
+        e.target.value=
+        Number(value)
+        .toLocaleString('vi-VN');
+
+      }else{
+
+        e.target.value='';
+
+      }
+
+    }
+  );
+
+});
+
+/* =========================================================
+   BUTTON EVENT
+========================================================= */
+
+document
+.getElementById('btnCalc')
+.addEventListener(
+  'click',
+  calculateLoan
+);
+
+document
+.getElementById('btnExcel')
+.addEventListener(
+  'click',
+  exportExcel
+);
+
+document
+.getElementById('btnPDF')
+.addEventListener(
+  'click',
+  exportPDF
+);
+
+document
+.getElementById('btnReset')
+.addEventListener(
+  'click',
+  resetForm
+);
+
+document
+.getElementById('btnCalcTopup')
+.addEventListener(
+  'click',
+  calculateTopup
+);
+
+document
+.getElementById('btnResetTopup')
+.addEventListener(
+  'click',
+  resetTopup
+);
+
+/* =========================================================
+   AUTO DATE
+========================================================= */
+
+window
+.addEventListener(
+  'DOMContentLoaded',
+  ()=>{
+
+    const today=
+    new Date();
+
+    document
+    .getElementById('disbursalDate')
+    .value=
+
+    today
+    .toISOString()
+    .split('T')[0];
+
+    const first=
+    new Date(today);
+
+    first.setDate(
+      first.getDate()+30
+    );
+
+    document
+    .getElementById('firstEmiDate')
+    .value=
+
+    first
+    .toISOString()
+    .split('T')[0];
+
+  }
+);
+
+/* =========================================================
+   PASSWORD
+========================================================= */
+
+const matKhauDung="12344321";
+
+const daDangNhap=
+localStorage.getItem(
+  "daDangNhap"
+);
+
+if(daDangNhap!=="true"){
+
+  let nhapMatKhau=
+  prompt(
+    "🔒 Vui lòng nhập mật khẩu để truy cập:"
+  );
+
+  if(
+    nhapMatKhau===
+    matKhauDung
+  ){
+
+    localStorage.setItem(
+      "daDangNhap",
+      "true"
+    );
+
+  }else{
+
+    document.body.innerHTML=`
+
+    <div style="
+
+      display:flex;
+
+      justify-content:center;
+
+      align-items:center;
+
+      height:100vh;
+
+      background:#081120;
+
+      color:white;
+
+      font-family:Arial;
+
+      flex-direction:column;
+
+    ">
+
+      <h1>❌ Sai mật khẩu</h1>
+
+      <p>
+      Bạn không có quyền truy cập website này.
+      </p>
+
+    </div>
+
+    `;
+
+    throw new Error("Sai mật khẩu");
+
+  }
+
+}
+
+</script>
+
+</body>
+</html>
+```
